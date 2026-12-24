@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Sudais Amin's computer engineering portfolio, projects, education and experience.">
+  <title>Sudais Amin — Computer Engineering Portfolio</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav wrap">
+      <a class="brand" href="#top" aria-label="Sudais Amin, home"><span class="brand-mark">SA<span>.</span></span><span class="brand-name">Sudais Amin<small>Portfolio</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a>
+      </nav>
+      <a class="nav-github" href="https://github.com/sudaiscodes-git" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.82.09-.64.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg> GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy" id="about">
+        <div class="eyebrow"><span class="signal"></span> PERSONAL PORTFOLIO</div>
+        <h1 id="hero-title">Sudais Amin<span class="period">.</span></h1>
+        <p class="hero-role">Computer Engineering Student</p>
+        <p class="intro">I’m studying Computer Engineering at COMSATS University Islamabad. This is where I share my projects, practical experience, and progress as I learn.</p>
+        <div class="hero-actions"><a class="primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a><a class="secondary" href="#education">View education <span aria-hidden="true">→</span></a></div>
+      </div>
+      <figure class="portrait-frame">
+        <div class="portrait-inner"><img src="portrait.jpg" alt="Portrait of Sudais Amin" width="1200" height="1600"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
+        <figcaption><span>FIG. 01 <b> / </b> PORTRAIT</span><span class="frame-cross">✳</span></figcaption>
+      </figure>
+    </section>
+    <div class="study-strip"><div class="wrap strip-inner"><div><span class="micro">01 / CURRENT STUDIES</span><strong>Computer Engineering</strong></div><div><span class="micro">02 / UNIVERSITY</span><strong>COMSATS · Islamabad</strong></div><div><span class="micro">03 / PREVIOUS STUDIES</span><strong>ICS · Islamia College</strong></div></div></div>
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading"><div><div class="eyebrow"><span class="section-no">01</span> PORTFOLIO</div><h2 id="projects-title">Selected projects</h2></div><span class="count" id="project-count"></span></div>
+      <div id="project-grid" class="project-grid"></div>
+    </section>
+    <section class="details-section" aria-label="Background"><div class="wrap details-grid">
+      <div id="experience" class="detail-block"><div class="eyebrow"><span class="section-no">02</span> PRACTICE</div><h2>Experience</h2><div id="experience-list"></div></div>
+      <div id="education" class="detail-block"><div class="eyebrow"><span class="section-no">03</span> BACKGROUND</div><h2>Education</h2>
+        <div class="timeline"><article><span class="timeline-dot"></span><div class="micro">CURRENT STUDIES</div><h3>Computer Engineering</h3><p>COMSATS University Islamabad<br>Islamabad Campus</p></article>
+        <article><span class="timeline-dot"></span><div class="micro">COMPLETED</div><h3>Intermediate in Computer Science</h3><p>Islamia College Peshawar · ICS</p></article></div>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><div><strong>Sudais Amin<span class="period">.</span></strong><small>Computer Engineering Portfolio</small></div><div class="footer-links"><a href="https://github.com/sudaiscodes-git" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button id="manage" type="button">Manage portfolio</button><a href="#top">Back to top ↑</a></div></div></footer>
+  <dialog id="editor" aria-labelledby="editor-title"><div class="dialog-head"><div><div class="eyebrow">PORTFOLIO EDITOR</div><h2 id="editor-title">Manage content</h2></div><button id="close-editor" class="icon-btn" aria-label="Close editor">×</button></div>
+    <p class="editor-note">Changes are saved in this browser. Publish to GitHub to make them visible to everyone.</p>
+    <div class="editor-tabs"><button type="button" data-tab="projects" class="active">Projects</button><button type="button" data-tab="experience">Experience</button><button type="button" data-tab="publish">Publish</button></div>
+    <div id="editor-content"></div><p id="editor-status" role="status" aria-live="polite"></p>
+  </dialog>
+</body>
+</html>
