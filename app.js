@@ -5,7 +5,7 @@ let data = structuredClone(initial), base = JSON.stringify(initial), db, tabName
 const editor = $('#editor'), content = $('#editor-content'), status = $('#editor-status');
 const element = (tag, cls, text) => { const n = document.createElement(tag); if(cls) n.className = cls; if(text != null) n.textContent = text; return n; };
 function safeURL(value) { try { const u = new URL(value); return ['https:','http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } }
-function imageURL(value) { return /^data:image\/(jpeg|png|webp);base64,/i.test(value || '') ? value : ''; }
+function imageURL(value) { return /^(data:image\/(jpeg|png|webp);base64,|assets\/[A-Za-z0-9/_-]+\.(png|jpe?g|webp)$)/i.test(value || '') ? value : ''; }
 function message(text, error=false) { status.textContent = text; status.classList.toggle('status-error', error); }
 function openDB() { return new Promise((resolve,reject) => { const r = indexedDB.open('sudais-portfolio',1); r.onupgradeneeded = () => r.result.createObjectStore('site'); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); }); }
 function readLocal() { return new Promise((resolve,reject) => { const r = db.transaction('site').objectStore('site').get('draft'); r.onsuccess=()=>resolve(r.result); r.onerror=()=>reject(r.error); }); }

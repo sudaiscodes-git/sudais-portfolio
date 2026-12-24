@@ -25,6 +25,20 @@ window.PORTFOLIO_DATA = {
       "url": "https://github.com/sudaiscodes-git/Touchline-Manager-",
       "image": "",
       "featured": true
+    },
+    {
+      "id": "pitstop-pk",
+      "title": "PitStop PK",
+      "description": "A Flutter marketplace for car services and roadside assistance in Islamabad, featuring booking, SOS, and an AI helper interface. The source is a work-in-progress snapshot.",
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Firebase",
+        "Mobile App"
+      ],
+      "url": "https://github.com/sudaiscodes-git/PitStop-PK",
+      "image": "assets/pitstop/home.png",
+      "featured": true
     }
   ],
   "experience": []
