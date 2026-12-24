@@ -60,4 +60,17 @@ function renderPublish() {
   form.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(form);const owner=String(f.get('owner')).trim(),repo=String(f.get('repo')).trim(),branch=String(f.get('branch')).trim(),key=String(f.get('token')).trim();if(!/^[\w.-]+$/.test(owner)||!/^[\w.-]+$/.test(repo)){message('Invalid repository details.',true);return;} if(!confirm(`Publish all current portfolio entries to ${owner}/${repo} on ${branch}?`))return;submit.disabled=true;message('Publishing…'); const headers={Accept:'application/vnd.github+json',Authorization:`Bearer ${key}`,'X-GitHub-Api-Version':'2022-11-28'}; const endpoint=`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/site-data.js`;try{const r=await fetch(endpoint+'?ref='+encodeURIComponent(branch),{headers});if(!r.ok)throw new Error(`GitHub read failed (${r.status}). Check repository, branch and token permissions.`);const remote=await r.json();const bytes=Uint8Array.from(atob(remote.content.replace(/\s/g,'')),c=>c.charCodeAt(0));const source=new TextDecoder().decode(bytes);const match=source.match(/^\s*window\.PORTFOLIO_DATA\s*=\s*([\s\S]*?);\s*$/);if(!match)throw new Error('Remote site-data.js has an unexpected format.');const remoteData=JSON.stringify(JSON.parse(match[1]));if(remoteData!==base)throw new Error('The published data changed since this draft was loaded. Reload the site and import your backup before publishing.');const js='window.PORTFOLIO_DATA = '+JSON.stringify(data,null,2).replace(/</g,'\\u003c')+';\n';const encoded=new TextEncoder().encode(js);let binary='';for(let i=0;i<encoded.length;i+=8192)binary+=String.fromCharCode(...encoded.subarray(i,i+8192));const put=await fetch(endpoint,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({message:'Update portfolio content',content:btoa(binary),sha:remote.sha,branch})});if(!put.ok)throw new Error(`GitHub publish failed (${put.status}).`);base=JSON.stringify(data);await saveLocal().catch(()=>{});message('Published to GitHub. Pages may take a minute to refresh.');}catch(err){message(err.message,true);}finally{token.value='';submit.disabled=false;}});
 }
 $('#manage').addEventListener('click',()=>{setTab('projects');editor.showModal();});$('#close-editor').addEventListener('click',()=>editor.close());editor.addEventListener('close',()=>{content.querySelectorAll('input[type=password]').forEach(i=>i.value='');});document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
-render(); (async()=>{try{db=await openDB();const draft=await readLocal();if(draft&&draft.data){data=validateBackup(draft.data);base=draft.base||JSON.stringify(initial);render();}}catch{ /* The published site remains available without local storage. */ }})();
+render();
+(async()=>{
+  try {
+    db=await openDB();
+    const draft=await readLocal();
+    if(!draft || !draft.data) return;
+    const publishedBase=JSON.stringify(initial);
+    const unchanged=draft.base && JSON.stringify(validateBackup(draft.data))===JSON.stringify(validateBackup(JSON.parse(draft.base)));
+    if(draft.base!==publishedBase && unchanged) return;
+    data=validateBackup(draft.data);
+    base=draft.base||publishedBase;
+    render();
+  } catch { /* The published site remains available without local storage. */ }
+})();
